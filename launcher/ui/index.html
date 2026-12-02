@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MATHPATH</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="frame">
+  <header class="top">
+    <span class="brand"><span class="book" aria-hidden="true"></span> MATHPATH</span>
+    <button class="win-x" id="quit-x" type="button" aria-label="Quit">×</button>
+  </header>
+
+  <div class="layout">
+    <nav class="menu" id="menu">
+      <button type="button" data-act="play" class="on"><span class="ico">▶</span> PLAY</button>
+      <button type="button" data-act="multi"><span class="ico">✦</span> MULTIPLAYER <em>SOON</em></button>
+      <button type="button" data-act="continue"><span class="ico">▣</span> CONTINUE</button>
+      <button type="button" data-act="chapters"><span class="ico">☰</span> CHAPTERS</button>
+      <button type="button" data-act="settings"><span class="ico">⚙</span> SETTINGS</button>
+      <button type="button" data-act="quit"><span class="ico">⏻</span> QUIT</button>
+    </nav>
+
+    <main class="stage">
+      <div class="doodle left-doodle">∫ f(x) dx<br>x² + y² = r²</div>
+      <div class="doodle right-doodle">F = ma<br>v = v₀ + at</div>
+      <h1>MATHPATH</h1>
+      <p class="tag">A learning adventure</p>
+
+      <svg class="hall" viewBox="0 0 640 340" role="img" aria-label="The university hall">
+        <rect width="640" height="340" fill="#1a1030"/>
+        <rect y="250" width="640" height="90" fill="#2a2140"/>
+        <g fill="#3a3158">
+          <rect x="70" y="40" width="36" height="230"/>
+          <rect x="150" y="70" width="28" height="200"/>
+          <rect x="462" y="70" width="28" height="200"/>
+          <rect x="534" y="40" width="36" height="230"/>
+        </g>
+        <path d="M230 250 V120 Q320 40 410 120 V250" fill="#120a22"/>
+        <ellipse cx="320" cy="168" rx="54" ry="70" fill="#6a32c8"/>
+        <ellipse cx="320" cy="168" rx="36" ry="50" fill="#24104a"/>
+        <ellipse cx="320" cy="168" rx="18" ry="28" fill="#c9b6ff" opacity="0.85"/>
+        <path d="M250 300 L320 250 L390 300 L360 340 L280 340 Z" fill="#7a2038"/>
+        <path d="M290 340 L320 270 L350 340 Z" fill="#a83858"/>
+        <rect x="40" y="150" width="70" height="100" fill="#241838"/>
+        <rect x="530" y="150" width="70" height="100" fill="#241838"/>
+        <g fill="#c4a574">
+          <rect x="48" y="158" width="54" height="8"/>
+          <rect x="48" y="174" width="54" height="8"/>
+          <rect x="48" y="190" width="40" height="8"/>
+          <rect x="538" y="158" width="54" height="8"/>
+          <rect x="538" y="174" width="54" height="8"/>
+          <rect x="552" y="190" width="40" height="8"/>
+        </g>
+        <rect x="200" y="78" width="28" height="46" fill="#6a2848"/>
+        <text x="207" y="108" fill="#f3e6d0" font-size="18" font-family="serif">π</text>
+        <rect x="412" y="78" width="28" height="46" fill="#6a2848"/>
+        <circle cx="426" cy="100" r="7" fill="none" stroke="#f3e6d0" stroke-width="2"/>
+        <rect x="86" y="210" width="22" height="40" fill="#e8c56b"/>
+        <rect x="92" y="200" width="10" height="14" fill="#fff2c4"/>
+        <g id="hero" transform="translate(292 188) scale(3.1)">
+          <rect x="6" y="0" width="12" height="4" fill="#6b3a22"/>
+          <rect x="4" y="4" width="16" height="8" fill="#6b3a22"/>
+          <rect x="5" y="8" width="14" height="8" fill="#e8b898"/>
+          <rect x="6" y="11" width="4" height="2" fill="#1a1a1a"/>
+          <rect x="12" y="11" width="4" height="2" fill="#1a1a1a"/>
+          <rect x="4" y="11" width="14" height="1" fill="#222"/>
+          <rect x="7" y="16" width="10" height="3" fill="#8b3048"/>
+          <rect x="5" y="19" width="14" height="12" fill="#3a2428"/>
+          <rect x="7" y="21" width="10" height="8" fill="#9a3048"/>
+          <rect x="6" y="31" width="5" height="10" fill="#8a7048"/>
+          <rect x="13" y="31" width="5" height="10" fill="#8a7048"/>
+          <rect x="5" y="40" width="6" height="3" fill="#2a2018"/>
+          <rect x="13" y="40" width="6" height="3" fill="#2a2018"/>
+        </g>
+      </svg>
+
+      <button class="start" id="start" type="button">★ &nbsp; START ADVENTURE &nbsp; ★</button>
+      <p class="status" id="status">Ready.</p>
+    </main>
+
+    <aside class="card" id="card">
+      <h2 id="slot">SAVE FILE</h2>
+      <div class="who">
+        <div class="portrait" aria-hidden="true"></div>
+        <div>
+          <strong id="place">No notebook yet</strong>
+          <span id="where">The hall is quiet</span>
+        </div>
+      </div>
+      <p class="time">⏱ <span id="time">0 h 0 m</span></p>
+      <h3>STUDIED TOPICS</h3>
+      <label>Σ Mathematics <b id="math-n">0%</b></label>
+      <div class="bar"><i id="math" style="width:0%"></i></div>
+      <label>⚛ Physics <b id="phys-n">0%</b></label>
+      <div class="bar phys"><i id="phys" style="width:0%"></i></div>
+      <label>⚗ Chemistry <b id="chem-n">0%</b></label>
+      <div class="bar chem"><i id="chem" style="width:0%"></i></div>
+    </aside>
+  </div>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet">
+    <h2 id="modal-title"></h2>
+    <div id="modal-body"></div>
+    <button type="button" id="modal-close">CLOSE</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

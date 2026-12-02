@@ -42,11 +42,13 @@ if (Test-Path $launcherZip) { Remove-Item $launcherZip -Force }
 
 Write-Host "Packing $payload"
 Compress-Archive -Path (Join-Path $payload "*") -DestinationPath $gameZip
-Compress-Archive -Path @(
-    (Join-Path $repoRoot "Play-Mathpath.bat"),
-    (Join-Path $repoRoot "launcher\MathpathLauncher.ps1"),
-    (Join-Path $repoRoot "launcher\repo.txt")
-) -DestinationPath $launcherZip
+$pack = Join-Path $dist "_pack"
+if (Test-Path $pack) { Remove-Item $pack -Recurse -Force }
+New-Item -ItemType Directory -Force -Path $pack | Out-Null
+Copy-Item (Join-Path $repoRoot "Play-Mathpath.bat") $pack
+Copy-Item (Join-Path $repoRoot "launcher") (Join-Path $pack "launcher") -Recurse
+Compress-Archive -Path (Join-Path $pack "*") -DestinationPath $launcherZip
+Remove-Item $pack -Recurse -Force
 
 Set-Content -Path (Join-Path $repoRoot "version.txt") -Value $Version -Encoding ASCII
 Write-Host "Wrote version.txt = $Version"
