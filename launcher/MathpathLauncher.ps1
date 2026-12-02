@@ -14,6 +14,7 @@ $Root = Join-Path $env:LOCALAPPDATA "Mathpath"
 $Game = Join-Path $Root "game"
 $StateFile = Join-Path $Root "installed.txt"
 $Ui = Join-Path $PSScriptRoot "ui"
+$Guide = Join-Path (Split-Path $PSScriptRoot -Parent) "guide_app\index.html"
 New-Item -ItemType Directory -Force -Path $Root | Out-Null
 $Repo = Read-Repo
 
@@ -209,7 +210,10 @@ while ($listener.IsListening -and -not $quit) {
     $ctx = $listener.EndGetContext($async)
     $path = $ctx.Request.Url.AbsolutePath
     try {
-        if ($path -eq "/" -or $path -eq "/index.html") {
+        if ($path -eq "/guide") {
+            if (Test-Path $Guide) { Send-File $ctx $Guide }
+            else { Send-Bytes $ctx ([Text.Encoding]::UTF8.GetBytes("Guide is not built yet.")) "text/plain; charset=utf-8" 404 }
+        } elseif ($path -eq "/" -or $path -eq "/index.html") {
             Send-File $ctx (Join-Path $Ui "index.html")
         } elseif ($path -eq "/style.css" -or $path -eq "/app.js") {
             $file = Join-Path $Ui ($path.TrimStart("/"))

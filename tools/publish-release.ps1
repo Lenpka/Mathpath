@@ -47,6 +47,7 @@ if (Test-Path $pack) { Remove-Item $pack -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $pack | Out-Null
 Copy-Item (Join-Path $repoRoot "Play-Mathpath.bat") $pack
 Copy-Item (Join-Path $repoRoot "launcher") (Join-Path $pack "launcher") -Recurse
+Copy-Item (Join-Path $repoRoot "guide_app") (Join-Path $pack "guide_app") -Recurse
 Compress-Archive -Path (Join-Path $pack "*") -DestinationPath $launcherZip
 Remove-Item $pack -Recurse -Force
 

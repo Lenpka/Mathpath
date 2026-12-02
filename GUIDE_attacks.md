@@ -235,6 +235,10 @@ dialogue("wave_master_after", [ say("SURFER", "Gnarly!") ]);
 | `math_attack("узор")` | узор случайных врагов: `"bell_rain"` `"hist_columns"` `"bits"` `"bits_side"` `"rotate"` `"vectors"` `"radial"` `"spiral"` `"roots"` `"series"` |
 | `poly_attack(многочлен, узоры)` | атаки POLYNOMIUS: `"band"`, `"tangents"`, `"stream"` или массив из них (всё сразу) |
 | `physics_attack({ ... })` | грузы падают (`drop_every`), летят снарядами (`launch_every`, 0 — не летят) |
+| `field_attack()` | два положительных заряда; крестик — где поле обнуляется |
+| `wave_attack()` | стоячая волна: зелёные вертикальные узлы безопасны |
+| `orbital_attack()` | 2p-орбиталь: на узловой прямой пусто |
+| `equilibrium_attack()` | Ле Шателье: заполняется та сторона, которая растёт |
 
 Многочлен — коэффициенты по степеням: `[0, -3, 0, 1]` = x^3 - 3x, `[-1, 0, 1]` = x^2 - 1.
 У `math_attack` настройка `n` — число лучей / корней / столбцов. Подпись над рамкой `math_attack` ставит
@@ -362,6 +366,32 @@ static make_attack = function() {
 
 <!-- newpage -->
 
+## Задача 10. Поле, волна, орбиталь и равновесие
+
+Четыре рецепта уже есть в движке. Их не нужно писать заново: поставьте в `attacks` и проверьте в **F1**.
+Бои **COULOMB** и **LE CHATELIER** в `scr_my_fights` — готовые примеры.
+
+1. В свой бой (или в новый `fight(...)`) вставьте:
+   ```gml
+   attacks: [
+       field_attack(),
+       wave_attack({ modes: [2, 3, 4] }),
+       orbital_attack(),
+       equilibrium_attack()
+   ]
+   ```
+2. **Ctrl+S**, **F5**, **F1** → этот бой. Продержитесь четыре хода врага.
+
+   > **Результат:** ход 1 — из зарядов **2q** и **q** летят пробные заряды, крестик между ними ближе к меньшему.
+   > Ход 2 — стоячая волна, зелёные линии (узлы) пустые и потом переезжают. Ход 3 — два лепестка 2p крутятся,
+   > белая прямая через ядро пустая, красное ядро бьёт. Ход 4 — рамка делится на **A** и **B**, молекулы заполняют
+   > выросшую сторону. Надпись говорит, куда встать.
+
+`wave_attack` меняет моду `n` по списку `modes`. Остальные настройки — как у любого рецепта: `box_w`, `box_h`,
+`duration`, `damage`, `colour`, `label`.
+
+<!-- newpage -->
+
 ## Справочник
 
 **Все настройки `plot(...)` / `AttackGraphStream`:**
@@ -386,6 +416,8 @@ static make_attack = function() {
 мигают лазеры), `stream_speed` 1.3, `colour`, `damage`, `duration` 7, `box_w` 300, `box_h` 130.
 **`physics_attack(...)`:** `g` 420, `drop_every` 0.6, `launch_every` 0, `masses` [1, 10], `damage` 4,
 `duration` 7, `box_w` 280, `box_h` 130, `label`. Злость врага (`rage`) всем им добавляет скорости.
+**`field_attack()`**, **`wave_attack({ modes: [2, 3, 4] })`**, **`orbital_attack()`**, **`equilibrium_attack()`**
+понимают те же `box_w`, `box_h`, `duration`, `damage`, `colour`, `label`. Готовые бои: **COULOMB** и **LE CHATELIER** в F1.
 
 **Сложность:**
 

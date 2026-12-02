@@ -74,6 +74,8 @@ document.getElementById("menu").addEventListener("click", function (ev) {
     openModal("MULTIPLAYER", "<p>Not in this build. Later, friends will sit the same lecture: one shared hall, the same enemy, separate souls.</p><p>The button stays here so the window is ready for that.</p>");
   } else if (act === "chapters") {
     openModal("CHAPTERS", "<ul><li>University — the hall you walk</li><li>Math Dimension — analysis, algebra, chance</li><li>Physics and chemistry wings are still being built</li></ul>");
+  } else if (act === "guide") {
+    window.open("/guide", "mathpath-guide");
   } else if (act === "settings") {
     openModal("SETTINGS", "<p>Release: " + (state.installed || "none") + "</p><p>Repo: " + state.repo + "</p><p>PLAY downloads Mathpath-windows.zip from the latest GitHub release and starts Mathpath.exe.</p>");
   } else if (act === "quit") {

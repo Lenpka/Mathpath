@@ -34,6 +34,7 @@ GUIDES = {
     "GUIDE_dialogue": {"short": "Диалоги",      "sym": "⟨⟩", "col": "#3fae7a"},
     "GUIDE_attacks":  {"short": "Бои и атаки",  "sym": "∇",  "col": "#d0567a"},
     "GUIDE_music":    {"short": "Музыка",       "sym": "♪",  "col": "#c99a2e"},
+    "GUIDE_share":    {"short": "Делиться",     "sym": "↗",  "col": "#d07a3a"},
 }
 
 
