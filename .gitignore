@@ -1,0 +1,20 @@
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+
+# GameMaker: per-user asset order, backups, and local build output
+*.resource_order
+*.old
+Build/
+*.yyz
+
+# Release zips produced by tools/publish-release.ps1
+dist/
+
+# Python bytecode from the sprite tools
+__pycache__/
+*.pyc

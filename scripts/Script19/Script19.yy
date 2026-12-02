@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"Script19",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"Script19",
+  "parent":{
+    "name":"Engine",
+    "path":"folders/Engine.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

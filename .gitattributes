@@ -1,0 +1,15 @@
+* text=auto
+
+*.yy  text eol=lf linguist-generated
+*.yyp text eol=lf linguist-generated
+*.gml text eol=lf
+
+*.png binary
+*.gif binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.pdf binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
